@@ -177,7 +177,7 @@ class aggregator {
 			$counts[] = $item->count;
 		}
 
-		progress::render($total, 0, ['Sorting IPv4 Ranges']);
+		generate::render($total, 0, ['Sorting IPv4 Ranges']);
 
 		// sort by start ASC, count DESC (enclosing blocks before their children)
 		\array_multisort($starts, \SORT_ASC, $counts, \SORT_DESC, $ipv4);
@@ -194,7 +194,7 @@ class aggregator {
 			$current = \time();
 			if ($current !== $time) {
 				\set_time_limit(30);
-				progress::render($total, $i, ['Aggregating IPv4 Ranges']);
+				generate::render($total, $i, ['Aggregating IPv4 Ranges']);
 				$time = $current;
 			}
 
@@ -286,7 +286,7 @@ class aggregator {
 		$zero = \str_repeat("\0", 16);
 		$total = \count($ipv6);
 
-		progress::render($total, 0, ['Sorting IPv6 Ranges']);
+		generate::render($total, 0, ['Sorting IPv6 Ranges']);
 
 		// extract sort keys for C-level sorting via array_multisort
 		$starts = [];
@@ -311,7 +311,7 @@ class aggregator {
 			$current = \time();
 			if ($current !== $time) {
 				\set_time_limit(30);
-				progress::render($total, $i, ['Aggregating IPv6 Ranges']);
+				generate::render($total, $i, ['Aggregating IPv6 Ranges']);
 				$time = $current;
 			}
 

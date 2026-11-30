@@ -4,7 +4,34 @@ namespace hexydec\ipaddresses;
 
 class generate {
 
+	public static bool $silent = false;
 	protected array $timing = [];
+
+	/**
+	 * Outputs a status message to the terminal, unless output is silenced
+	 *
+	 * @param string $message The status message to display
+	 * @return void
+	 */
+	public static function status(string $message) : void {
+		if (!self::$silent) {
+			progress::status($message);
+		}
+	}
+
+	/**
+	 * Renders a progress bar to the terminal, unless output is silenced
+	 *
+	 * @param int $total The total number of rows to process
+	 * @param int $row The current row number
+	 * @param array $info Additional labels to display in the progress output
+	 * @return void
+	 */
+	public static function render(int $total, int $row, array $info = []) : void {
+		if (!self::$silent) {
+			progress::render($total, $row, $info);
+		}
+	}
 
 	/**
 	 * Counts the total number of lines in a file
@@ -221,7 +248,7 @@ class generate {
 			$current = \time();
 			if ($current !== $time) {
 				\set_time_limit(30);
-				progress::status('Writing output: '.\number_format($i).' ranges');
+				self::status('Writing output: '.\number_format($i).' ranges');
 				$time = $current;
 			}
 
@@ -238,7 +265,7 @@ class generate {
 				}
 			}
 		}
-		progress::status('');
+		self::status('');
 
 		// close file handles
 		foreach ($handles AS $file => $handle) {

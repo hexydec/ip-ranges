@@ -45,7 +45,7 @@ class countries extends generate {
 	 * @return array|false $ips with any new IP ranges added to it
 	 */
 	protected function getRirIps(array $sources, array $ips, ?string $cache = null) : array|false {
-		progress::status('Collecting RIR IP data');
+		self::status('Collecting RIR IP data');
 		$statuses = ['allocated', 'assigned'];
 		$ips['asns'] = [];
 		foreach ($sources AS $item) {
@@ -60,7 +60,7 @@ class countries extends generate {
 					$current = \time();
 					if ($current !== $time) {
 						\set_time_limit(30);
-						progress::render($total, $i, ['Ingesting RIR data']);
+						self::render($total, $i, ['Ingesting RIR data']);
 						$time = $current;
 					}
 
@@ -122,7 +122,7 @@ class countries extends generate {
 	 * @return array|false $ips with any new IP ranges added, or false on failure
 	 */
 	protected function getGeofeedIps(string $source, array $ips, ?string $cache = null) : array|false {
-		progress::status('Collecting Geofeed IP data');
+		self::status('Collecting Geofeed IP data');
 		if (($result = $this->fetch($source, $cache)) !== false) {
 			return $this->parseGeofeed(\explode("\n", \trim($result)), $ips);
 		}
@@ -139,7 +139,7 @@ class countries extends generate {
 	 * @return array|false $ips with any new IP ranges added, or false on failure
 	 */
 	protected function getHarvesterIps(string $source, array $exclude, array $ips, ?string $cache = null) : array|false {
-		progress::status('Collecting GeoFeed Harvester IP data');
+		self::status('Collecting GeoFeed Harvester IP data');
 		if (($result = $this->fetch($source, $cache)) !== false && ($result = \gzdecode($result)) !== false) {
 
 			// keep rows with no flags (column 14) from feeds (column 8) that aren't excluded, which also drops the header
@@ -169,7 +169,7 @@ class countries extends generate {
 			$current = \time();
 			if ($current !== $time) {
 				\set_time_limit(30);
-				progress::render($total, $i, ['Ingesting Geofeed data']);
+				self::render($total, $i, ['Ingesting Geofeed data']);
 				$time = $current;
 			}
 
@@ -226,7 +226,7 @@ class countries extends generate {
 	protected function getCloudProviderIps(string $source, array $ips) : array|false {
 
 		// set progress and calculate total
-		progress::status('Collecting Cloud Provider IP data');
+		self::status('Collecting Cloud Provider IP data');
 
 		// process file
 		if (($total = $this->getTotalLines($source)) !== false && ($handle = \fopen($source, 'r')) !== false) {
@@ -238,7 +238,7 @@ class countries extends generate {
 				$current = \time();
 				if ($current !== $time) {
 					\set_time_limit(30);
-					progress::render($total, $i, ['Ingesting Cloud Provider data']);
+					self::render($total, $i, ['Ingesting Cloud Provider data']);
 					$time = $current;
 				}
 				$i++;
@@ -342,7 +342,7 @@ class countries extends generate {
 				$current = \time();
 				if ($current !== $time) {
 					\set_time_limit(30);
-					progress::render($total, $i, ['Ingesting BGP IPv'.($ipv6 ? '6' : '4').' data']);
+					self::render($total, $i, ['Ingesting BGP IPv'.($ipv6 ? '6' : '4').' data']);
 					$time = $current;
 				}
 				$i++;
@@ -398,7 +398,7 @@ class countries extends generate {
 	 * @return array|false $ips with any new IP ranges added, or false on failure
 	 */
 	protected function getBgpIps(array $sources, array $ips, ?string $cache = null) : array|false {
-		progress::status('Collecting BGP IP data');
+		self::status('Collecting BGP IP data');
 		$asns = $ips['asns'];
 
 		foreach ($sources AS $source) {
