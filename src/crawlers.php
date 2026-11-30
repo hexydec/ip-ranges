@@ -105,7 +105,7 @@ class crawlers extends generate {
 			]
 		];
 		foreach ($map AS $item) {
-			progress::status('Fetching '.$item['name'].' ranges');
+			self::status('Fetching '.$item['name'].' ranges');
 			foreach ($this->getFromJson($item['source'], $cache) AS $value) {
 				yield [
 					'name' => $item['name'],
@@ -161,7 +161,7 @@ class crawlers extends generate {
 			]
 		];
 		foreach ($map AS $item) {
-			progress::status('Fetching '.$item['name'].' ranges');
+			self::status('Fetching '.$item['name'].' ranges');
 			foreach ($this->getFromHtml($item['source'], $cache) AS $value) {
 				yield [
 					'name' => $item['name'],
@@ -196,7 +196,7 @@ class crawlers extends generate {
 			]
 		];
 		foreach ($map AS $item) {
-			progress::status('Fetching '.$item['name'].' ranges');
+			self::status('Fetching '.$item['name'].' ranges');
 			foreach ($this->getFromText($item['source'], $cache) AS $value) {
 				yield [
 					'name' => $item['name'],
@@ -217,7 +217,7 @@ class crawlers extends generate {
 			]
 		];
 		foreach ($map AS $item) {
-			progress::status('Fetching '.$item['name'].' ranges');
+			self::status('Fetching '.$item['name'].' ranges');
 			foreach ($this->getFromCsv($item['source'], $cache) AS $value) {
 				yield [
 					'name' => $item['name'],

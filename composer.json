@@ -12,6 +12,10 @@
     },
     "scripts": {
         "test": "@php -d xdebug.mode=off vendor/bin/phpunit",
-        "analyse": "@php -d xdebug.mode=off vendor/bin/phpstan analyse --memory-limit=512M"
+        "analyse": "@php -d opcache.enable_cli=0 -d xdebug.mode=off vendor/bin/phpstan analyse --memory-limit=512M",
+        "build": [
+            "Composer\\Config::disableProcessTimeout",
+            "@php -d xdebug.mode=off build.php"
+        ]
     }
 }

@@ -119,71 +119,50 @@ class datacentres extends generate {
 	}
 
 	/**
-	 * Determines whether an ASN description matches known datacentre/hosting provider patterns
-	 *
-	 * @param string $name The ASN description to test
-	 * @return bool True if the name matches a known hosting/datacentre provider
-	 */
-	protected function asnMatches(string $name) : bool {
-
-		// string matches
-		$matches = [
-			'GoDaddy', 'IONOS', 'Hetzner', 'DigitalOcean', 'PacketHub', '31173 Services', 'Blix Solutions AS', 'Keminet', 'Private Layer', 'xtom', 'Zenlayer', 'QuadraNet', 'UK-2 Limited', 'Squarespace', 'siteground', 'rackspace', 'namecheap', 'dedipower', 'pulsant', 'MediaTemple', 'valice', 'GANDI', 'PAIR-NETWORKS', 'webzilla', 'softlayer', 'Joyent', 'APPTOCLOUD', 'www.mvps.net', 'ServInt', 'Incapsula', 'Red Hat', 'Vertisoft', 'Secured Network Services', 'Akamai', 'IT Outsourcing LLC', 'fly.io', 'NetPlanet', 'ArcServe', 'Data Techno Park', 'VISANET', 'Virtual Systems', 'Latitude', 'LLC VK', 'Smart Ape', 'RECONN', 'Adman', 'StormWall', 'DDOS-GUARD', 'IQWeb FZ-LLC', 'JSC IOT', 'NForce', 'EuroByte', 'firstcolo', 'dataforest', 'Voxility', 'Atman', 'WorldStream', 'Psychz', 'WebSupport', 'STARK INDUSTRIES SOLUTIONS', 'aurologic', 'Salesforce', 'MEVSPACE', 'QWARTA', 'Selectel', 'Kaspersky', 'Domain names registrar', 'Tucows', 'Beget', 'Fastly', 'Alibaba', 'netcup', 'edgeuno', 'equinix', 'lumen technologies', 'unitas global', 'The Constant Company', 'atlantic.net', 'crocweb', 'small orange', 'hivelocity', 'thehostingsolution', 'NearlyFreeSpeech.NET', 'joink', 'webline services', 'ipower', 'Onehostplanet', 'register.com', 'enom solutions', 'GHOSTnet', 'WebHosts R Us', 'PlanetHoster', 'GLOBALHOSTINGSOLUTIONS', 'ALLHOSTSHOP.COM', 'Xhostserver', 'ROCKHOSTER', 'QuickHostUK', 'EUROHOSTER', 'MKBWebhoster', 'Webhosting24', 'VMhosts', 'QHOSTER', 'webhoster.de', 'BtHoster', 'ASPhostBG', 'Fasthosts', 'SnTHostings', 'MegaHostZone', 'turnkey internet inc', 'GmhostGrupp', 'LightEdge Solutions', 'Digital Edge Korea', 'Robustedge Software And Digital Networks Pvt. Ltd', 'Edge Centres', 'Edge Speed', 'Edgenext', 'data edge', 'Edgecast', 'ADVANCED KNOWLEDGE NETWORKS', 'Block Edge Technologies', 'Edgevana', 'EDGE CLOUD (SG) PTE', 'NEURALEDGE TECHNOLOGIES', 'DIGITAL EDGE VENTURES', 'GreenEdge B.V', 'SBA Edge', 'Redge Technologies', 'EDGEAM', 'EdgeCenter', 'Transparent Edge Services', 'TECHHEDGE LABS ANS', 'EdgeIX', 'Newedge Facilities Management', ' 4EDGE TECNOLOGIA', 'LoadEdge', 'EdgeConneX', 'Defend Edge', 'EDGENAT CLOUD', 'BrightEdge Technologies', 'RamNode', 'LeaseWeb', 'zscaler', 'Atlantic Metro', 'BIT BV', 'BSO Network Solutions', 'Contabo', 'DEFT.COM', 'Duocast', 'Eonix', 'ALTINEA', 'Flexential', 'GigeNET', 'Ikoula', 'Interserver', 'Keyweb', 'Nexeon', 'NovoServe', 'o2switch', 'odn', 'plus.line', 'ReliableSite.Net', 'SCALEWAY', 'Serverius', 'Sharktech', 'SysEleven', 'UKDedicated', 'VIRTUA SYSTEMS', 'Vautron Rechenzentrum', 'We Dare', 'WebNX', 'WholeSale Internet', 'dogado', 'i3D.net', 'root SAS', 'velia.net', 'webgo', 'Performive', 'TierPoint', 'wiit', 'Enzu', 'DeinProvider', 'The Internet Engineering Group', 'France IX Services', 'LLC Digital Network', 'Wisconsin CyberLynk Network', 'sucuri', 'Liquid Web', '2342 Verwaltungs', 'SEDO GmbH'
-		];
-		foreach ($matches AS $item) {
-			if (\mb_stripos($name, $item) !== false) {
-				return true;
-			}
-		}
-
-		// see if ASN name matches regex
-		$re = '/\bcolo(?!m|rado|n|mbo|r|proctology|ur)|(?<!\b[g-])host(ing|ed)?\b(?! hotel| call centre)|\bhost(?!works-as-ap)(ing|ed|s)?(?! hotel)|Servers(?!orgung)|\bOVH\b|\bVPS|VPS\b|data ?cent(?:er|re)s?|\bCDN(?!bt)|CDN\b|^Network Solutions|^render$|^20i\b|(Lease|Time|Liquid)(?! )Web|\bG-Core|^aeza|^steadfast$/i';
-		if (\preg_match($re, $name)) {
-			return true;
-		}
-		return false;
-	}
-
-	/**
-	 * Fetches ASN subnet data from ipverse and yields ranges belonging to hosting/datacentre providers
+	 * Fetches ASN prefix data from ipverse and yields ranges belonging to the listed datacentre ASNs
 	 *
 	 * @param ?string $cache The directory to cache downloaded data, or null to skip caching
 	 * @return \Generator Yields associative arrays with 'name' and 'range' keys
 	 */
 	protected function getAsns(?string $cache = null) : \Generator {
-		progress::status('Fetching ASN ranges');
-		$src = 'https://github.com/ipverse/asn-ip/archive/refs/heads/master.zip';
+		self::status('Fetching ASN ranges');
+		$src = 'https://github.com/ipverse/as-ip-blocks/archive/refs/heads/master.zip';
 		if (($file = $this->fetch($src, $cache, false)) !== false) {
 
 			// open zip file and inspect files
 			$za = new \ZipArchive();
 			if ($za->open($file, \ZipArchive::RDONLY) === true) {
+				$asns = datacentreAsns::get();
 				$count = $za->numFiles;
 				$time = \time();
 				for ($i = 0; $i < $count; $i++) {
 					$current = \time();
 					if ($current !== $time) {
 						\set_time_limit(30);
-						progress::render($count, $i, ['Processing ASN data']);
+						self::render($count, $i, ['Processing ASN data']);
 						$time = $current;
 					}
+					// the ASN is the folder name, so unlisted files are skipped before decoding
 					$filename = $za->getNameIndex($i);
+					$asn = \intval(\basename(\dirname($filename)));
 					if (!\str_ends_with($filename, '/aggregated.json')) {
+
+					} elseif (!isset($asns[$asn])) {
 
 					} elseif (($content = $za->getFromIndex($i)) === false) {
 
 					} elseif (($json = \json_decode($content)) === null) {
 
-					} elseif (!empty($json->description) && $this->asnMatches($json->description)) {
-						foreach ($json->subnets->ipv4 ?? [] AS $item) {
+					} else {
+						foreach ($json->prefixes->ipv4 ?? [] AS $item) {
 							yield [
-								'name' => $json->description ?? null,
+								'name' => $asns[$asn],
 								'range' => $item
 							];
 						}
-						foreach ($json->subnets->ipv6 ?? [] AS $item) {
+						foreach ($json->prefixes->ipv6 ?? [] AS $item) {
 							yield [
-								'name' => $json->description ?? null,
+								'name' => $asns[$asn],
 								'range' => $item
 							];
 						}
@@ -207,7 +186,7 @@ class datacentres extends generate {
 			'Google Cloud Platform' => 'https://www.gstatic.com/ipranges/cloud.json'
 		];
 		foreach ($map AS $key => $url) {
-			progress::status('Fetching '.$key.' ranges');
+			self::status('Fetching '.$key.' ranges');
 			if (($result = $this->fetch($url, $cache)) !== false && ($json = \json_decode($result)) !== null) {
 				foreach ($json->prefixes ?? [] AS $item) {
 					$range = $item->ipv4Prefix ?? $item->ipv6Prefix ?? $item->ip_prefix ?? null;
@@ -239,7 +218,7 @@ class datacentres extends generate {
 			'Microsoft Azure Public' => 'https://raw.githubusercontent.com/maciejporebski/azure-ips/refs/heads/main/ServiceTags_Public_Latest.json'
 		];
 		foreach ($map AS $key => $url) {
-			progress::status('Fetching '.$key.' ranges');
+			self::status('Fetching '.$key.' ranges');
 			yield from $this->getAzure($key, $url, $cache);
 		}
 
@@ -248,7 +227,7 @@ class datacentres extends generate {
 			'https://www.cloudflare.com/ips-v4/',
 			'https://www.cloudflare.com/ips-v6/'
 		];
-		progress::status('Fetching CloudFlare ranges');
+		self::status('Fetching CloudFlare ranges');
 		foreach ($map AS $item) {
 			foreach ($this->getFromText($item, $cache) AS $value) {
 				yield [
@@ -260,15 +239,15 @@ class datacentres extends generate {
 		}
 
 		// linode
-		progress::status('Fetching Linode ranges');
+		self::status('Fetching Linode ranges');
 		yield from $this->getLinode($cache);
 
 		// oracle
-		progress::status('Fetching Oracle ranges');
+		self::status('Fetching Oracle ranges');
 		yield from $this->getOracle($cache);
 
 		// IBM
-		progress::status('Fetching IBM ranges');
+		self::status('Fetching IBM ranges');
 		foreach ($this->getFromHtml('https://cloud.ibm.com/docs/security-groups?topic=security-groups-ibm-cloud-ip-ranges', $cache) AS $item) {
 			yield [
 				'name' => 'IBM',
