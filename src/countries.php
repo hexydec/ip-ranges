@@ -431,7 +431,7 @@ class countries extends generate {
 				'https://ftp.ripe.net/pub/stats/ripencc/delegated-ripencc-extended-latest',
 				'https://ftp.apnic.net/pub/stats/apnic/delegated-apnic-extended-latest',
 				'https://ftp.lacnic.net/pub/stats/lacnic/delegated-lacnic-extended-latest',
-				'https://ftp.afrinic.net/pub/stats/afrinic/delegated-afrinic-extended-latest'
+				'https://ftp.ripe.net/pub/stats/afrinic/delegated-afrinic-extended-latest' // RIPE mirror, as ftp.afrinic.net blocks GitHub runners
 			],
 			'bgp' => [
 				'http://archive.routeviews.org/bgpdata/'.$date.'/RIBS/rib.'.$day.'.0000.bz2',
