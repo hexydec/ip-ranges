@@ -386,6 +386,7 @@
 "Amazon AWS",2600:1fbb:5000::/40,us
 "Amazon AWS",2600:9000:a700::/40,
 "Amazon AWS",2600:f0f0:60::/44,us
+"Amazon AWS",2600:f0fb:c00a::/48,us
 "Amazon AWS",2606:7b40:10ff:80::/59,au
 "Amazon AWS",2606:7b40:1a4d:c000::/60,fr
 "Amazon AWS",2606:7b40:1a4f:c240::/60,us
@@ -1217,6 +1218,7 @@
 "Amazon AWS",2600:f0f0:e31::/48,kr
 "Amazon AWS",2600:f0f0:1107::/48,sg
 "Amazon AWS",2600:f0f1:8e::/48,au
+"Amazon AWS",2600:f0fb:c009::/48,us
 "Amazon AWS",2602:f7db::/44,us
 "Amazon AWS",2606:f40:ffe0::/48,us
 "Amazon AWS",2606:7b40:1000:7240::/60,us
@@ -2845,6 +2847,7 @@
 "Amazon AWS",2600:1ff6:8000::/39,us
 "Amazon AWS",2600:f0f1:8b04::/48,au
 "Amazon AWS",2600:f0fb:c001::/48,us
+"Amazon AWS",2600:f0fb:c00b::/48,us
 "Amazon AWS",2600:f0fb:f10b::/48,in
 "Amazon AWS",2605:9cc0:1ff0:3c00::/56,us
 "Amazon AWS",2406:da32:9000::/40,id
@@ -4485,6 +4488,7 @@
 "Amazon AWS",2600:1f2f:8000::/36,us
 "Amazon AWS",2600:1fbb:5000::/40,us
 "Amazon AWS",2600:f0f0:60::/44,us
+"Amazon AWS",2600:f0fb:c00a::/48,us
 "Amazon AWS",2606:7b40:10ff:80::/59,au
 "Amazon AWS",2606:7b40:1a4d:c000::/60,fr
 "Amazon AWS",2606:7b40:1a4f:c240::/60,us
@@ -5162,6 +5166,7 @@
 "Amazon AWS",2600:f0f0:e31::/48,kr
 "Amazon AWS",2600:f0f0:1107::/48,sg
 "Amazon AWS",2600:f0f1:8e::/48,au
+"Amazon AWS",2600:f0fb:c009::/48,us
 "Amazon AWS",2602:f7db::/44,us
 "Amazon AWS",2606:f40:ffe0::/48,us
 "Amazon AWS",2606:7b40:1000:7240::/60,us
@@ -6488,6 +6493,7 @@
 "Amazon AWS",2600:1ff6:8000::/39,us
 "Amazon AWS",2600:f0f1:8b04::/48,au
 "Amazon AWS",2600:f0fb:c001::/48,us
+"Amazon AWS",2600:f0fb:c00b::/48,us
 "Amazon AWS",2600:f0fb:f10b::/48,in
 "Amazon AWS",2605:9cc0:1ff0:3c00::/56,us
 "Amazon AWS",2406:da32:9000::/40,id
@@ -29999,10 +30005,6 @@ L.ROOT-SERVERS.NET,2620:0:2ee0::/48,
 "Bytesized Hosting B.V.",2a0a:7000::/29,
 "Poort80 Hosting Services BV",2a07:7bc0::/29,
 "Adeo Datacenter ApS",2a0d:3e80::/29,
-"SINCITY HOSTING LLC",2a0b:4e07:3a::/48,
-"SINCITY HOSTING LLC",2a0b:4e07:2a0::/44,
-"SINCITY HOSTING LLC",2a0b:4e07:5000::/37,
-"SINCITY HOSTING LLC",2a13:9500:1aa::/48,
 "SINCITY HOSTING LLC",2a14:7580:ff97::/48,
 "Rapiddot Hosting Services Ltd",2a07:6680::/29,
 "LLP Kompaniya Hoster.KZ",2a06:941::/48,
@@ -30215,18 +30217,16 @@ StabiliServers,2605:e480:11::/48,
 "The Constant Company LLC",2a0f:9400:8020::/48,
 "The Constant Company LLC",2a10:1c80::/29,
 "The Constant Company LLC",2a10:2500::/29,
-"The Constant Company LLC",2a10:ccc1:40f::/48,
-"The Constant Company LLC",2a10:ccc1:436::/48,
-"The Constant Company LLC",2a10:ccc1:444::/48,
-"The Constant Company LLC",2a10:ccc1:46b::/48,
-"The Constant Company LLC",2a10:ccc1:48e::/48,
-"The Constant Company LLC",2a10:ccc1:4d4::/48,
-"The Constant Company LLC",2a10:ccc1:4e7::/48,
+"The Constant Company LLC",2a10:ccc1:42b::/48,
+"The Constant Company LLC",2a10:ccc1:44b::/48,
+"The Constant Company LLC",2a10:ccc1:495::/48,
+"The Constant Company LLC",2a10:ccc1:4c4::/48,
 "The Constant Company LLC",2a10:fa80:5::/48,
 "The Constant Company LLC",2a10:fa80:6::/48,
 "The Constant Company LLC",2a10:fa80:f::/48,
 "The Constant Company LLC",2a10:fa80:110::/47,
 "The Constant Company LLC",2a10:fa80:112::/48,
+"The Constant Company LLC",2a10:fa80:11f::/48,
 "The Constant Company LLC",2a10:fa80:150::/48,
 "The Constant Company LLC",2a10:fa80:2000::/36,
 "The Constant Company LLC",2a10:fa81:f00::/40,
@@ -30250,9 +30250,9 @@ StabiliServers,2605:e480:11::/48,
 "The Constant Company LLC",2a13:9500:210::/48,
 "The Constant Company LLC",2a14:7580:ffb0::/44,
 "The Constant Company LLC",2a14:7581:fa1::/48,
-"The Constant Company LLC",2a14:7583:88c8::/46,
 "The Constant Company LLC",2a14:7583:e500::/40,
 "The Constant Company LLC",2a14:7583:ef30::/48,
+"The Constant Company LLC",2a14:7583:f110::/46,
 "The Constant Company LLC",2a14:7584:8000::/35,
 "The Constant Company LLC",2a14:ae00:c::/48,
 "The Constant Company LLC",2a14:ae00:100::/48,
@@ -30849,6 +30849,7 @@ StabiliServers,2605:e480:11::/48,
 "Datacamp Limited",2a11:3b44::/32,
 "Datacamp Limited",2a11:3bc0::/29,
 "Datacamp Limited",2a11:3e80::/29,
+"Datacamp Limited",2a11:4740::/29,
 "Datacamp Limited",2a11:7240::/29,
 "Datacamp Limited",2a11:ac00::/29,
 "Datacamp Limited",2a11:c000::/29,
@@ -31322,6 +31323,7 @@ StabiliServers,2605:e480:11::/48,
 "RoxyCloud Datacenter e Tecnologia LTDA",2a13:9500:1fb::/48,
 "Southern Data Center",2602:fe3f::/34,
 "Neonhost Datacenter LTDA",2a0c:b641:e20::/44,
+"SOULFUL HOSTING LTD",2a0d:d940:9017::/48,
 "South Datacenter LTDA",2a0c:b641:da0::/44,
 "GravHosting LLC",2a14:7c0:1800::/38,
 "GravHosting LLC",2a14:7c0:4800::/40,
@@ -32292,6 +32294,7 @@ GigeNET,2607:adc0::/32,
 "VIRTUA SYSTEMS SAS",2a13:9500:187::/48,
 "VIRTUA SYSTEMS SAS",2a14:7581:9f90::/47,
 "VIRTUA SYSTEMS SAS",2a14:7583:5a00::/40,
+"VIRTUA SYSTEMS SAS",2a14:7583:8e00::/40,
 "Netservers Limited",2a02:700::/32,
 "Netservers Limited",2a0d:c600::/29,
 "auth-servers LLC",2a0d:e8c0::/29,
@@ -33008,8 +33011,9 @@ Latitude.sh,2a13:9500:1b8::/47,
 "Ace Host LLC",2606:6680:50::/48,
 "Ace Host LLC",2607:1740:1000::/36,
 "VPS House Technology Group LLC",2602:fcd5:2::/47,
-"VPS House Technology Group LLC",2602:fcd5:4::/46,
-"VPS House Technology Group LLC",2602:fcd5:8::/45,
+"VPS House Technology Group LLC",2602:fcd5:4::/47,
+"VPS House Technology Group LLC",2602:fcd5:8::/47,
+"VPS House Technology Group LLC",2602:fcd5:c::/46,
 "VPS House Technology Group LLC",2602:fcd5:10::/44,
 "VPS House Technology Group LLC",2602:fcd5:20::/43,
 "VPS House Technology Group LLC",2602:fcd5:40::/45,
@@ -33472,10 +33476,7 @@ Sharktech,2a0c:c181::/32,
 "HYEHOST LLC",2a0f:6280:2400::/38,
 "HYEHOST LLC",2a0f:6280:2800::/38,
 "HYEHOST LLC",2a0f:6280:2e00::/40,
-"HYEHOST LLC",2a0f:6280:3000::/36,
-"HYEHOST LLC",2a0f:6280:4000::/36,
-"HYEHOST LLC",2a0f:6280:5000::/38,
-"HYEHOST LLC",2a0f:6280:5800::/37,
+"HYEHOST LLC",2a0f:6280:4000::/35,
 "HYEHOST LLC",2a0f:6280:f000::/36,
 "HYEHOST LLC",2a0f:6282:7000::/36,
 "HYEHOST LLC",2a0f:6282:9000::/36,
